@@ -30,6 +30,9 @@ const prettyCodeOptions = {
 
 const nextConfig: NextConfig = {
   pageExtensions: ["js", "jsx", "mdx", "ts", "tsx"],
+  // next-mdx-remote is server-external by default, so it would load the app's own
+  // copy of React and build elements Next's bundled React can't render in dev.
+  transpilePackages: ["next-mdx-remote"],
   images: {
     remotePatterns: [
       {
